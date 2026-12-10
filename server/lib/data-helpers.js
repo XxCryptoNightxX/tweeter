@@ -1,27 +1,16 @@
-"use strict";
+const { DatabaseSync } = require('node:sqlite');
 
-// Simulates the kind of delay we see with network or filesystem operations
-const simulateDelay = require("./util/simulate-delay");
+module.exports = function createStore(filename) {
+  const db = new DatabaseSync(filename);
+  db.exec('PRAGMA busy_timeout = 3000');
+  if (filename !== ':memory:') db.exec('PRAGMA journal_mode = WAL');
+  db.exec('CREATE TABLE IF NOT EXISTS tweets (id INTEGER PRIMARY KEY, author TEXT NOT NULL, text TEXT NOT NULL, created_at INTEGER NOT NULL)');
+  const save = db.prepare('INSERT INTO tweets (author, text, created_at) VALUES (?, ?, ?) RETURNING *');
+  const latest = db.prepare('SELECT * FROM tweets ORDER BY id DESC LIMIT 100');
 
-// Defines helper functions for saving and getting tweets, using the database `db`
-module.exports = function makeDataHelpers(db) {
   return {
-
-    // Saves a tweet to `db`
-    saveTweet: function(newTweet, callback) {
-      simulateDelay(() => {
-        db.tweets.push(newTweet);
-        callback(null, true);
-      });
-    },
-
-    // Get all tweets in `db`, sorted by newest first
-    getTweets: function(callback) {
-      simulateDelay(() => {
-        const sortNewestFirst = (a, b) => a.created_at - b.created_at;
-        callback(null, db.tweets.sort(sortNewestFirst));
-      });
-    }
-
+    save: (author, text) => save.get(author, text, Date.now()),
+    latest: () => latest.all(),
+    close: () => db.close()
   };
-}
+};

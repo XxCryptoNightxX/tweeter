@@ -1,17 +1,5 @@
-# Tweeter Project
+# Tweeter
 
-Tweeter is a simple, single-page Twitter clone.
+The Lighthouse Labs front-end project is a small local timeline. Write a post, watch the character counter, and publish it without a full page reload. Recent posts are sorted newest first and persist in SQLite.
 
-This repository is the starter code for the project: Students will fork and clone this repository, then build upon it to practice their HTML, CSS, JS, jQuery and AJAX front-end skills, and their Node, Express and MongoDB back-end skills.
-
-## Getting Started
-
-1. Fork this repository, then clone your fork of this repository.
-2. Install dependencies using the `npm install` command.
-3. Start the web server using the `npm run local` command. The app will be served at <http://localhost:8080/>.
-4. Go to <http://localhost:8080/> in your browser.
-
-## Dependencies
-
-- Express
-- Node 5.10.x or above
+Requires Node 22.16 or newer. Run npm ci, npm test, and npm start. On the NUC open http://127.0.0.1:3004/. The server binds to loopback. This coursework project uses a display name for posting and keeps its local database in the ignored data directory.
