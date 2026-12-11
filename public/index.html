@@ -1,29 +1,33 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <!-- Meta Information -->
-    <title>Tweeter - Home Page</title>
-
-    <!-- External CSS -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css" type="text/css" />
-
-    <!-- App CSS -->
-    <link rel="stylesheet" href="/styles/layout.css" type="text/css" />
-
-    <!-- External JS -->
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
-
-    <!-- App JS -->
-    <script type="text/javascript" src="/scripts/client.js"></script>
-  </head>
-
-  <body>
-    <!-- Top nav bar (fixed) -->
-    <nav>
-      <span>tweeter</span>
-    </nav>
-
-    <!-- Page-specific (main) content here -->
-    <main class="container"></main>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Tweeter</title>
+  <link href="/styles/timeline.css" rel="stylesheet">
+  <script defer src="/vendor/jquery.js"></script>
+  <script defer src="/scripts/client.js"></script>
+</head>
+<body>
+  <header class="masthead"><div class="wrap"><a href="/">Tweeter</a><button id="toggle-composer" type="button" aria-expanded="true" aria-controls="compose">Write a post</button></div></header>
+  <main class="wrap">
+    <section class="panel" id="compose" aria-labelledby="compose-heading">
+      <h1 id="compose-heading">Write a post</h1>
+      <form id="post-form">
+        <div class="identity">
+          <label>Display name <input name="author" maxlength="36" placeholder="Guest"></label>
+          <label>Handle <input name="handle" maxlength="21" placeholder="@guest" autocapitalize="none"></label>
+        </div>
+        <label>Post <textarea name="text" rows="3" required aria-describedby="counter"></textarea></label>
+        <div class="controls"><span id="counter">140 characters left</span><button type="submit">Post</button></div>
+        <p id="publish-error" role="alert" hidden></p>
+      </form>
+    </section>
+    <section aria-labelledby="timeline-heading">
+      <div class="timeline-header"><h2 id="timeline-heading">Timeline</h2><button type="button" id="refresh">Refresh</button></div>
+      <p id="status" role="status"></p>
+      <div id="tweets-container" aria-busy="false"></div>
+    </section>
+  </main>
+</body>
 </html>

@@ -1,18 +1,12 @@
-# Tweeter Project
+# Tweeter
 
-Tweeter is a simple, single-page Twitter clone.
+This [Lighthouse Labs project](https://github.com/lighthouse-labs/tweeter#readme) uses HTML, CSS, JavaScript, jQuery and AJAX with an Express backend. Open the composer, enter an optional name and handle, and publish up to 140 characters without reloading the page. Posts are displayed newest first and persist in SQLite.
 
-This repository is the starter code for the project: Students will fork and clone this repository, then build upon it to practice their HTML, CSS, JS, jQuery and AJAX front-end skills, and their Node, Express back-end skills.
+Requires Node 22.16 or newer.
 
-## Getting Started
+```sh
+npm install
+npm run local
+```
 
-1. [Create](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template) a new repository using this repository as a template.
-2. Clone your repository onto your local device.
-3. Install dependencies using the `npm install` command.
-3. Start the web server using the `npm run local` command. The app will be served at <http://localhost:8080/>.
-4. Go to <http://localhost:8080/> in your browser.
-
-## Dependencies
-
-- Express
-- Node 5.10.x or above
+Open [the course preview](http://localhost:8080/), as in the original instructions. `npm start` uses port 3004 for the NUC Storybook link. The server binds to loopback and stores the SQLite database in the ignored `data/` directory. Run `npm test` to check validation, ordering, persistence, and migration from the previous SQLite schema.

@@ -1,20 +1,10 @@
 {
-  "name": "tweeter",
-  "version": "1.0.0",
-  "description": "A twitter clone by Lighthouse Labs for web bootcamp students to learn front-end dev skillz",
-  "main": "server/index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "node server/index.js",
-    "local": "nodemon server/index.js"
-  },
-  "author": "Lighthouse Labs",
+  "name": "lighthouse-live-tweeter",
+  "version": "2.0.0",
+  "private": true,
   "license": "ISC",
-  "dependencies": {
-    "chance": "^1.1.12",
-    "express": "^4.21.2"
-  },
-  "devDependencies": {
-    "nodemon": "^3.1.9"
-  }
+  "author": "Lighthouse Labs",
+  "engines": { "node": ">=22.16" },
+  "scripts": { "start": "node server/index.js", "local": "node --watch server/index.js", "test": "node --test" },
+  "dependencies": { "express": "5.3.0", "jquery": "4.0.0" }
 }
