@@ -1,5 +1,12 @@
 # Tweeter
 
-The Lighthouse Labs front-end project is a small local timeline. Write a post, watch the character counter, and publish it without a full page reload. Recent posts are sorted newest first and persist in SQLite.
+This [Lighthouse Labs project](https://github.com/lighthouse-labs/tweeter#readme) uses HTML, CSS, JavaScript, jQuery and AJAX with an Express backend. Open the composer, enter an optional name and handle, and publish up to 140 characters without reloading the page. Posts are displayed newest first and persist in SQLite.
 
-Requires Node 22.16 or newer. Run npm ci, npm test, and npm start. On the NUC open http://127.0.0.1:3004/. The server binds to loopback. This coursework project uses a display name for posting and keeps its local database in the ignored data directory.
+Requires Node 22.16 or newer.
+
+```sh
+npm install
+npm run local
+```
+
+Open [the course preview](http://localhost:8080/), as in the original instructions. `npm start` uses port 3004 for the NUC Storybook link. The server binds to loopback and stores the SQLite database in the ignored `data/` directory. Run `npm test` to check validation, ordering, persistence, and migration from the previous SQLite schema.

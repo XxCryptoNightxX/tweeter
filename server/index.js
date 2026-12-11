@@ -31,7 +31,7 @@ function createApp(databasePath) {
 if (require.main === module) {
   const directory = path.join(__dirname, '../data');
   mkdirSync(directory, { recursive: true });
-  const port = Number(process.env.PORT || 3004);
+  const port = Number(process.env.PORT || (process.env.npm_lifecycle_event === 'local' ? 8080 : 3004));
   createApp(path.join(directory, 'tweeter.sqlite')).app.listen(port, '127.0.0.1', () => console.log('Tweeter http://127.0.0.1:' + port));
 }
 

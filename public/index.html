@@ -9,21 +9,24 @@
   <script defer src="/scripts/client.js"></script>
 </head>
 <body>
-  <header class="masthead"><div class="wrap"><a href="/">Tweeter</a><a href="#compose">Write a post</a></div></header>
+  <header class="masthead"><div class="wrap"><a href="/">Tweeter</a><button id="toggle-composer" type="button" aria-expanded="true" aria-controls="compose">Write a post</button></div></header>
   <main class="wrap">
     <section class="panel" id="compose" aria-labelledby="compose-heading">
       <h1 id="compose-heading">Write a post</h1>
       <form id="post-form">
-        <label>Display name <input name="author" maxlength="36" placeholder="Guest"></label>
+        <div class="identity">
+          <label>Display name <input name="author" maxlength="36" placeholder="Guest"></label>
+          <label>Handle <input name="handle" maxlength="21" placeholder="@guest" autocapitalize="none"></label>
+        </div>
         <label>Post <textarea name="text" rows="3" required aria-describedby="counter"></textarea></label>
-        <div class="controls"><output id="counter">140 characters left</output><button type="submit">Post</button></div>
+        <div class="controls"><span id="counter">140 characters left</span><button type="submit">Post</button></div>
         <p id="publish-error" role="alert" hidden></p>
       </form>
     </section>
     <section aria-labelledby="timeline-heading">
       <div class="timeline-header"><h2 id="timeline-heading">Timeline</h2><button type="button" id="refresh">Refresh</button></div>
       <p id="status" role="status"></p>
-      <div id="tweets-container"></div>
+      <div id="tweets-container" aria-busy="false"></div>
     </section>
   </main>
 </body>
