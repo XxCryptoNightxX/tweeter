@@ -2,7 +2,7 @@
 
 ![JavaScript](https://img.shields.io/badge/JavaScript-725900?style=flat-square&logo=javascript&logoColor=white) ![Node.js](https://img.shields.io/badge/Node.js-316A32?style=flat-square&logo=nodedotjs&logoColor=white) ![Express](https://img.shields.io/badge/Express-414141?style=flat-square&logo=express&logoColor=white) ![jQuery](https://img.shields.io/badge/jQuery-0769AD?style=flat-square&logo=jquery&logoColor=white) ![HTML](https://img.shields.io/badge/HTML-B63F24?style=flat-square&logo=html5&logoColor=white) ![CSS](https://img.shields.io/badge/CSS-2653A2?style=flat-square&logo=css&logoColor=white) ![SQLite](https://img.shields.io/badge/SQLite-165A77?style=flat-square&logo=sqlite&logoColor=white)
 
-Build a small timeline with HTML, CSS, jQuery, AJAX, and Express. Write a post of up to 140 characters and see it appear without reloading. SQLite remembers posts and browser storage remembers the posting profile.
+Publish posts of up to 140 characters and see them appear immediately. Your timeline and posting profile are there when you return.
 
 ![Tweeter showing the post composer, posting profile, and sample timeline](docs/project-preview.jpg)
 
