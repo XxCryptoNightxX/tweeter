@@ -6,6 +6,12 @@ Publish posts of up to 140 characters and see them appear immediately. Your time
 
 ![Tweeter showing the post composer, posting profile, and sample timeline](docs/project-preview.jpg)
 
+## Case study
+
+[![Open the live Tweeter demo. Write a short post and see it persist in the timeline after a reload.](docs/tweeter-walkthrough.gif)](https://xxcryptonightxx.github.io/XxCryptoNightxX/tweeter/)
+
+I built a composer that validates the 140-character limit and updates the timeline with AJAX. The Express app stores posts in SQLite. The browser demo stores visitor posts locally and keeps them separate from the fictional sample feed.
+
 ## Run locally
 
 Use Node.js 22.16 or newer.
