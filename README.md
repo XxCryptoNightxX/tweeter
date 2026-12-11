@@ -1,14 +1,38 @@
 # Tweeter
 
-This [Lighthouse Labs project](https://github.com/lighthouse-labs/tweeter#readme) uses HTML, CSS, JavaScript, jQuery and AJAX with an Express backend. Open the composer, enter an optional name and handle, and publish up to 140 characters without reloading the page. Posts are displayed newest first and persist in SQLite.
+Build a small timeline with HTML, CSS, jQuery, AJAX, and Express. Write a post of up to 140 characters and see it appear without reloading. SQLite remembers posts and browser storage remembers the posting profile.
 
-Requires Node 22.16 or newer.
+![Tweeter showing the post composer, posting profile, and sample timeline](docs/project-preview.jpg)
+
+## Run locally
+
+Use Node.js 22.16 or newer.
 
 ```sh
-npm install
+npm ci
+npm test
 npm run local
 ```
 
-Open [the course preview](http://localhost:8080/), as in the original instructions. `npm start` uses port 3004 for the NUC Storybook link. The server binds to loopback and stores the SQLite database in the ignored `data/` directory. Run `npm test` to check validation, ordering, persistence, and migration from the previous SQLite schema.
+Open [the course preview on port 8080](http://127.0.0.1:8080/). Use `npm start` to run on port 3004 for the NUC Storybook. The server binds to loopback and stores its SQLite file under the ignored `data/` directory.
 
-The posting profile previews your display name and handle, and the browser remembers them after you publish. **Show sample posts** opens a separate example feed. Sample posts are generated in the browser and leave the real timeline and database intact.
+## Build it step by step
+
+1. **Lay out the screen.** Put a composer, publishing feedback, and timeline in [the HTML](public/index.html). Check that the composer and cards fit a phone-width viewport.
+2. **Add the composer.** In [the jQuery client](public/scripts/client.js), count characters on input and keep the post button disabled for blank or over-limit text. Try 140 characters, then add one more.
+3. **Create the API.** Wire `GET /tweets` and `POST /tweets` in [the router](server/routes/tweets.js). Validate the submitted text and profile on the server as well. A valid post returns 201.
+4. **Store and order posts.** Save them in [the SQLite store](server/lib/data-helpers.js). Return the newest posts first. Restart the server to check that a test post still appears.
+5. **Connect the timeline.** Submit via AJAX, render response text as text, and refresh the feed after the write succeeds. Add loading, empty, and retry feedback so the page still makes sense when the server is slow or unavailable.
+6. **Add the profile and examples.** Open **Edit posting profile** to set a display name and handle. Publish a post, then reload to check that the profile is prefilled. Use **Show sample posts** to view examples without writing to the timeline.
+
+> [!TIP]
+> Try a post containing an emoji and compare the count with the server’s 140-character limit. Reload immediately after a successful post to check persistence.
+
+## Verify your work
+
+Run [the timeline tests](test/timeline.test.js) to verify validation, order, persistence after reopening, and migration from the older SQLite schema.
+
+## Course sources
+
+- [Lighthouse Labs Tweeter starter](https://github.com/lighthouse-labs/tweeter)
+- [Natalia Yuzhakova’s Tweeter](https://github.com/yuzhakova/tweeter#final-product) and [Ian Dodds’s Tweeter](https://github.com/imdodds/tweeter#final-product) for examples of the composer and timeline layout
