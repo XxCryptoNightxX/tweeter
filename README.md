@@ -1,5 +1,23 @@
 # Tweeter
 
+<!-- modernized-demo:start -->
+## Try the modernized live demo
+
+[**Open Tweeter →**](https://xxcryptonightxx.github.io/XxCryptoNightxX/tweeter/) · [All eight demos](https://xxcryptonightxx.github.io/XxCryptoNightxX/) · [Demo source branch](https://github.com/XxCryptoNightxX/tweeter/tree/master)
+
+A refreshed microblog with a clearer composer, an indigo timeline, and search across rendered posts.
+
+- Write posts of up to 140 characters with immediate timeline updates.
+- Set a local posting name and handle, and explore a separate fictional sample feed.
+- Search the timeline and return to posts saved on this device.
+
+**Try it:** Publish a short demo post, search for a word in it, and reload to check persistence.
+
+Posts and your posting profile are saved in this browser. Nothing is published to a social network.
+
+The live edition includes the portfolio’s responsive styling and project switcher, plus collection search. These additions are applied by the [portfolio build](https://github.com/XxCryptoNightxX/XxCryptoNightxX/tree/main/demos); a source-only local checkout may look different. The existing setup guide below covers the source application.
+<!-- modernized-demo:end -->
+
 ![JavaScript](https://img.shields.io/badge/JavaScript-725900?style=flat-square&logo=javascript&logoColor=white) ![Node.js](https://img.shields.io/badge/Node.js-316A32?style=flat-square&logo=nodedotjs&logoColor=white) ![Express](https://img.shields.io/badge/Express-414141?style=flat-square&logo=express&logoColor=white) ![jQuery](https://img.shields.io/badge/jQuery-0769AD?style=flat-square&logo=jquery&logoColor=white) ![HTML](https://img.shields.io/badge/HTML-B63F24?style=flat-square&logo=html5&logoColor=white) ![CSS](https://img.shields.io/badge/CSS-2653A2?style=flat-square&logo=css&logoColor=white) ![SQLite](https://img.shields.io/badge/SQLite-165A77?style=flat-square&logo=sqlite&logoColor=white)
 
 Publish posts of up to 140 characters and see them appear immediately. Your timeline and posting profile are there when you return.
