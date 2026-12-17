@@ -26,6 +26,7 @@ $(function () {
   const relativeTime = new Intl.RelativeTimeFormat(undefined, { numeric: 'auto' });
   let submitting = false;
   let loadVersion = 0;
+  let timelineCards = new Map();
 
   function countCharacters() {
     const text = $text.val();
@@ -83,7 +84,19 @@ $(function () {
     $status.text('Loading posts…');
     $.getJSON('/tweets').done(posts => {
       if (version !== loadVersion) return;
-      $timeline.empty().append(posts.map(renderPost));
+      const nextCards = new Map();
+      const cards = posts.map(post => {
+        const previous = timelineCards.get(post.id);
+        const unchanged = previous && ['author', 'handle', 'text', 'created_at'].every(
+          field => previous.post[field] === post[field]
+        );
+        const card = unchanged ? previous.card : renderPost(post);
+        if (unchanged) card.find('time').text(formatTime(new Date(post.created_at)));
+        nextCards.set(post.id, { post, card });
+        return card[0];
+      });
+      $timeline[0].replaceChildren(...cards);
+      timelineCards = nextCards;
       $status.text(posts.length ? '' : 'No posts yet.');
     }).fail(() => {
       if (version === loadVersion) $status.text('Posts could not load. Select Refresh to try again.');
